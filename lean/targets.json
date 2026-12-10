@@ -30,9 +30,9 @@
         ],
         "locator": "OEIS A122399, NAME and COMMENTS, conjecture dated May 31, 2022",
         "path": "README.md",
-        "prior_credit": "Peter Bala proposed the prime-period conjecture on May 31, 2022 in OEIS A122399. Vladeta Jovovic created the sequence entry on August 31, 2006.",
-        "revision": "9d9a62b48940e624d4cfab39adaadf53a9584d82",
-        "sha256": "9474ca15d031e52475c4a7e4c27fef9638ebd94ac30cb234c8d2910e6c0e63ca"
+        "prior_credit": "Peter Bala proposed the prime-period conjecture on May 31, 2022 in OEIS A122399. Vladeta Jovovic created the sequence entry on August 31, 2006. The Trureturing project provides the complete Lean proof in the theorem bala_conjecture, documented as Blueprint Theorem 1.4.",
+        "revision": "c3f07835d5d9afce538fb426d6c4afc2fc84b60f",
+        "sha256": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c"
       },
       "state": "preparing",
       "target_digest": "1438f2ec2ce25083593a7ad94eb0206cf6ef40669f6b00a9b871d423a5f5a046"
