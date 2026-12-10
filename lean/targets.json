@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221030-471A-BalaStirlingPowerFactorialPrimePeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, define\n$$a(n)=\\sum_{k=0}^{n} k^n\\,k!\\,\\left\\{\\begin{matrix}n\\\\k\\end{matrix}\\right\\},$$\nwhere the braces denote a Stirling number of the second kind. This is the sequence OEIS A122399.\n\nProve Peter Bala’s conjecture that, for every prime $p$, the sequence of residues $a(n)\\bmod p$ for $n\\geq 1$ is purely periodic with period $p-1$. Equivalently, prove\n$$a(n+p-1)\\equiv a(n)\\pmod p\\qquad(n\\geq 1).$$",
+          "title": "Bala’s prime-period conjecture for OEIS A122399",
+          "value": "Establishes a uniform prime-modulus period for an integer sequence mixing powers, factorials and Stirling numbers of the second kind, simultaneously for all primes and positive indices."
+        },
+        "zh": {
+          "statement": "对于每个非负整数 $n$，定义\n$$a(n)=\\sum_{k=0}^{n} k^n\\,k!\\,\\left\\{\\begin{matrix}n\\\\k\\end{matrix}\\right\\},$$\n其中花括号表示第二类斯特林数。这就是 OEIS A122399 数列。\n\n证明 Peter Bala 的猜想，即对于每个质数 $p$，由 $n\\geq 1$ 时的 $a(n)$ 模 $p$ 的余数组成的数列是纯周期数列，且 $p-1$ 是其一个周期。等价地，证明\n$$a(n+p-1)\\equiv a(n)\\pmod p\\qquad(n\\geq 1).$$",
+          "title": "OEIS A122399 的 Bala 质数模周期猜想",
+          "value": "为由幂、阶乘及第二类斯特林数组成的整数数列建立统一的质数模周期性，涵盖所有质数和正整数下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A122399, NAME and COMMENTS, conjecture dated May 31, 2022",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the prime-period conjecture on May 31, 2022 in OEIS A122399. Vladeta Jovovic created the sequence entry on August 31, 2006.",
+        "revision": "9d9a62b48940e624d4cfab39adaadf53a9584d82",
+        "sha256": "9474ca15d031e52475c4a7e4c27fef9638ebd94ac30cb234c8d2910e6c0e63ca"
+      },
+      "state": "preparing",
+      "target_digest": "1438f2ec2ce25083593a7ad94eb0206cf6ef40669f6b00a9b871d423a5f5a046"
+    }
+  }
 }
