@@ -24,6 +24,30 @@
           "value": "为由幂、阶乘及第二类斯特林数组成的整数数列建立统一的质数模周期性，涵盖所有质数和正整数下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition includes index zero and the unique empty partition. The congruence includes modulus two and begins at index one, as the comment specifies.",
+        "correspondence": {
+          "conclusion": "The term at the index shifted by one less than the prime and the term at the original index have equal residues modulo that prime.",
+          "correspondence": "The inclusive range implements the finite sum in the NAME. The prime and positive-index binders implement the conditions in COMMENTS, and the casts encode the stated congruence.",
+          "definitions": "The sequence is a natural-number sum of powers, factorials, and second-kind Stirling numbers over all summation indices from zero through the input index.",
+          "hypotheses": "The modulus is a prime natural number, and the residue equality is required at every positive natural index.",
+          "reviewer": "site-review-aJgBd0J0agEcpge2AR6lpBnLGIGsSMApXwN084ZMeIE",
+          "scope": "The target records the whole signed conjecture as periodicity on positive indices with the stated shift as a period. The example modulo seven illustrates that universal assertion.",
+          "source_statement": "The NAME of OEIS A122399 specifies the finite sum. The comment signed by Peter Bala on May 31, 2022 asks for a period of one less than each prime on the positive-index residue sequence."
+        },
+        "dependencies": "The target uses Mathlib for Stirling numbers, factorial, prime moduli, and finite sums. Blueprint Theorem 1.4 records the fixed Trureturing proof of this same proposition.",
+        "domains": "The finite sum, its indices, and the shift use natural numbers. The equality uses the residue ring with modulus the quantified prime.",
+        "evidence": {
+          "audit_sha256": "0d5c239a9bfce32840a534ca3ee96c508dce2b13786fe2c97f6da93c2f7dd02e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eddf2abb55af2fa93bd3228f1ec168a99511f95ede15e9c36a8cc64c81efdaaa"
+        },
+        "nonvacuity": "The prime two and the index one satisfy both hypotheses and yield the comparison of the first and second positive-index terms.",
+        "preparer": "site-publication-c3f07835d5d9afce538fb426d6c4afc2fc84b60f",
+        "reviewer": "site-review-aJgBd0J0agEcpge2AR6lpBnLGIGsSMApXwN084ZMeIE",
+        "source_sha256": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c",
+        "target_digest": "1438f2ec2ce25083593a7ad94eb0206cf6ef40669f6b00a9b871d423a5f5a046"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "c3f07835d5d9afce538fb426d6c4afc2fc84b60f",
         "sha256": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1438f2ec2ce25083593a7ad94eb0206cf6ef40669f6b00a9b871d423a5f5a046"
     }
   }
