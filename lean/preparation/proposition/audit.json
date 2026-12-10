@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero, the zero power, zero factorial, and the unique partition of the empty set each contribute one. The sum includes this sole term.",
+      "clause": "sequence-definition",
+      "conclusion": "The local function computes exactly the finite natural-number sum specified in the NAME of OEIS A122399.",
+      "definitions": "The sum multiplies the index raised to the input power, its factorial, and the second-kind Stirling number whose first argument is the input index.",
+      "dependencies": "Mathlib supplies the natural-number Stirling number and factorial. Finset range at the input index plus one includes both written summation endpoints.",
+      "hypotheses": "The sequence is defined on all natural indices, including zero. Primality and index positivity govern the later congruence.",
+      "nonvacuity": "The summation range includes zero at every natural index. The initial values one, one, and nine agree with the entry.",
+      "quantifiers": "The local function assigns a natural-number value to every natural index. The sum ranges over each natural summation index from zero through the input index.",
+      "scope_and_credit": "The definition is located in the NAME of OEIS A122399. The entry credits Vladeta Jovovic and the conjecture is signed by Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime two and the index one are included. The restriction to positive indices is substantive since the zero and second terms differ modulo three.",
+      "clause": "prime-and-positive-index",
+      "conclusion": "For each prime the claimed equality covers every term from index one onward, giving periodicity from the first index in the stated tail.",
+      "definitions": "Natural-number primality specifies the positive prime moduli, and the lower-bound condition is the natural-number comparison with one.",
+      "dependencies": "The condition uses standard Mathlib natural-number primality and order. The fixed proof receives those same two hypotheses in the same order.",
+      "hypotheses": "The only filters on the congruence are primality and an index of at least one, matching the two conditions in the dated OEIS comment.",
+      "nonvacuity": "The prime two and index one jointly satisfy the actual antecedents, and the domains also contain arbitrarily large primes and positive indices.",
+      "quantifiers": "The proposition universally quantifies the natural modulus, then every natural sequence index satisfying the positive-index condition for that modulus.",
+      "scope_and_credit": "Peter Bala poses the unrestricted prime and positive-index assertion in the May 31, 2022 comment. Its calculation modulo seven illustrates the general claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For modulus two the shift is one. A positive index remains positive after translation, so the same equality applies at every successive period.",
+      "clause": "period-congruence",
+      "conclusion": "Equality of the two casts represents congruence of the shifted and original values modulo the chosen prime. This asserts the given shift is a period.",
+      "definitions": "Both natural sequence values are cast into the same residue ring. For a prime modulus the natural predecessor is positive and is the usual prime minus one.",
+      "dependencies": "Mathlib supplies the casts into the residue ring. The Trureturing declaration in Blueprint Theorem 1.4 proves the same equality, using the same natural sum and the two displayed hypotheses.",
+      "hypotheses": "The equality uses only the prime and positive-index hypotheses inherited from the immediately preceding binders.",
+      "nonvacuity": "At modulus two and index one the target compares the second term, nine, with the first term, one. These give the same residue.",
+      "quantifiers": "Under each prime modulus and for every positive index, the target compares the original term with its translate by one fixed positive shift for that modulus.",
+      "scope_and_credit": "Peter Bala posed the complete period claim in OEIS A122399. The frozen manuscript credits Vladeta Jovovic for the entry and Trureturing for the proof in Blueprint Theorem 1.4. The shift is a period on the positive indices, with no minimality requirement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eddf2abb55af2fa93bd3228f1ec168a99511f95ede15e9c36a8cc64c81efdaaa",
+  "repository": "lean4human/L4H-20261210-221030-471A-BalaStirlingPowerFactorialPrimePeriod",
+  "reviewer_operation": "site-review-aJgBd0J0agEcpge2AR6lpBnLGIGsSMApXwN084ZMeIE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME and OFFSET of OEIS A122399 give the finite sum on the natural indices. Peter Bala’s May 31, 2022 COMMENTS entry specifies every prime modulus, every positive index, and the shift by one less than that prime. The frozen manuscript and Lean target preserve all these requirements in the positive proof direction. The modulo-seven calculation illustrates this assertion. The cross-references describe other sequences, and the Blueprint lemmas and iterated period are proof material or consequences of the same assertion.",
+  "source_digest": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c",
+  "target_id": "proposition"
+}
