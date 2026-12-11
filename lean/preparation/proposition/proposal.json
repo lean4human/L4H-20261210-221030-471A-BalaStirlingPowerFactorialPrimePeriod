@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, define\n$$a(n)=\\sum_{k=0}^{n} k^n\\,k!\\,\\left\\{\\begin{matrix}n\\\\k\\end{matrix}\\right\\},$$\nwhere the braces denote a Stirling number of the second kind. This is the sequence OEIS A122399.",
+      "id": "sequence-definition",
+      "lean_fragment": "  let a : ℕ → ℕ := fun n =>\n    ∑ k ∈ range (n + 1), k ^ n * k.factorial * Nat.stirlingSecond n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Peter Bala’s conjecture that, for every prime $p$, the sequence of residues $a(n)\\bmod p$ for $n\\geq 1$ is purely periodic with period $p-1$.",
+      "id": "prime-and-positive-index",
+      "lean_fragment": "∀ p : ℕ, p.Prime → ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n+p-1)\\equiv a(n)\\pmod p\\qquad(n\\geq 1).$$",
+      "id": "period-congruence",
+      "lean_fragment": "(a (n + (p - 1)) : ZMod p) = (a n : ZMod p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3f07835d5d9afce538fb426d6c4afc2fc84b60f",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the sequence at every nonnegative index and expresses the conjecture as equality of residues after a shift of one less than the prime, for every prime and positive index.",
+      "credit": "Peter Bala posed the conjecture in OEIS entry A122399 on May 31, 2022. Vladeta Jovovic created the entry on August 31, 2006. Trureturing supplied the complete formal proof recorded as Blueprint Theorem 1.4.",
+      "motivation": "This sequence combines powers, factorials, and Stirling numbers of the second kind. Bala asks whether, for every prime, one less than that prime is a period of the residue sequence from the first positive index.",
+      "statement": "For every nonnegative integer $n$, define\n$$a(n)=\\sum_{k=0}^{n} k^n\\,k!\\,\\left\\{\\begin{matrix}n\\\\k\\end{matrix}\\right\\},$$\nwhere the braces denote a Stirling number of the second kind. This is the sequence OEIS A122399.\n\nProve Peter Bala’s conjecture that, for every prime $p$, the sequence of residues $a(n)\\bmod p$ for $n\\geq 1$ is purely periodic with period $p-1$. Equivalently, prove\n$$a(n+p-1)\\equiv a(n)\\pmod p\\qquad(n\\geq 1).$$",
+      "title": "Bala’s prime-period conjecture for OEIS A122399"
+    },
+    "zh": {
+      "contribution": "形式化定义了非负整数下标上的数列，并要求对每个质数和每个正下标，平移质数减一后的数列值与原项模该质数同余。",
+      "credit": "Peter Bala 于 2022 年 5 月 31 日在 OEIS 条目 A122399 提出该猜想。Vladeta Jovovic 于 2006 年 8 月 31 日创建该条目。Trureturing 提供了完整形式化证明，见 Blueprint 定理 1.4。",
+      "motivation": "该数列结合了幂、阶乘和第二类斯特林数。Bala 提问，对每个质数取模后，从第一个正下标起，质数减一是否为余数数列的一个周期。",
+      "statement": "对于每个非负整数 $n$，定义\n$$a(n)=\\sum_{k=0}^{n} k^n\\,k!\\,\\left\\{\\begin{matrix}n\\\\k\\end{matrix}\\right\\},$$\n其中花括号表示第二类斯特林数。这就是 OEIS A122399 数列。\n\n证明 Peter Bala 的猜想，即对于每个质数 $p$，由 $n\\geq 1$ 时的 $a(n)$ 模 $p$ 的余数组成的数列是纯周期数列，且 $p-1$ 是其一个周期。等价地，证明\n$$a(n+p-1)\\equiv a(n)\\pmod p\\qquad(n\\geq 1).$$",
+      "title": "OEIS A122399 的 Bala 质数模周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221030-471A-BalaStirlingPowerFactorialPrimePeriod",
+  "review_scope": {
+    "boundary_cases": "The definition includes index zero and the unique empty partition. The congruence includes modulus two and begins at index one, as the comment specifies.",
+    "correspondence": {
+      "conclusion": "The term at the index shifted by one less than the prime and the term at the original index have equal residues modulo that prime.",
+      "correspondence": "The inclusive range implements the finite sum in the NAME. The prime and positive-index binders implement the conditions in COMMENTS, and the casts encode the stated congruence.",
+      "definitions": "The sequence is a natural-number sum of powers, factorials, and second-kind Stirling numbers over all summation indices from zero through the input index.",
+      "hypotheses": "The modulus is a prime natural number, and the residue equality is required at every positive natural index.",
+      "reviewer": "site-review-aJgBd0J0agEcpge2AR6lpBnLGIGsSMApXwN084ZMeIE",
+      "scope": "The target records the whole signed conjecture as periodicity on positive indices with the stated shift as a period. The example modulo seven illustrates that universal assertion.",
+      "source_statement": "The NAME of OEIS A122399 specifies the finite sum. The comment signed by Peter Bala on May 31, 2022 asks for a period of one less than each prime on the positive-index residue sequence."
+    },
+    "dependencies": "The target uses Mathlib for Stirling numbers, factorial, prime moduli, and finite sums. Blueprint Theorem 1.4 records the fixed Trureturing proof of this same proposition.",
+    "domains": "The finite sum, its indices, and the shift use natural numbers. The equality uses the residue ring with modulus the quantified prime.",
+    "nonvacuity": "The prime two and the index one satisfy both hypotheses and yield the comparison of the first and second positive-index terms.",
+    "preparer": "site-publication-c3f07835d5d9afce538fb426d6c4afc2fc84b60f",
+    "reviewer": "site-review-aJgBd0J0agEcpge2AR6lpBnLGIGsSMApXwN084ZMeIE",
+    "source_sha256": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c",
+    "target_digest": "1438f2ec2ce25083593a7ad94eb0206cf6ef40669f6b00a9b871d423a5f5a046"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A122399, NAME and COMMENTS, conjecture dated May 31, 2022",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the prime-period conjecture on May 31, 2022 in OEIS A122399. Vladeta Jovovic created the sequence entry on August 31, 2006. The Trureturing project provides the complete Lean proof in the theorem bala_conjecture, documented as Blueprint Theorem 1.4.",
+    "revision": "c3f07835d5d9afce538fb426d6c4afc2fc84b60f",
+    "sha256": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c"
+  },
+  "source_digest": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c",
+  "sources": {
+    "README.md": {
+      "sha256": "454ccc68174aaa5bb1dd27bca02f3a86acec3199b95eb0dfc521434606f8338c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Stirling\nimport Mathlib.FieldTheory.Finite.Basic\n\nopen Finset\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℕ := fun n =>\n    ∑ k ∈ range (n + 1), k ^ n * k.factorial * Nat.stirlingSecond n k\n  ∀ p : ℕ, p.Prime → ∀ n : ℕ, 1 ≤ n →\n    (a (n + (p - 1)) : ZMod p) = (a n : ZMod p)\n",
+    "state": "preparing",
+    "target_digest": "1438f2ec2ce25083593a7ad94eb0206cf6ef40669f6b00a9b871d423a5f5a046"
+  },
+  "target_id": "proposition"
+}
