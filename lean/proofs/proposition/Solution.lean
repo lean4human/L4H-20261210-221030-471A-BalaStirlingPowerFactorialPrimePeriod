@@ -2,7 +2,8 @@
 import Target
 import D5.S1.Recurrence.Parity.StirlingPowerFactorialPrimePeriod
 
+open D5.S1.Recurrence.Parity.StirlingPowerFactorialPrimePeriod in
 theorem wishpool_solution : wishpool_target_prop := by
-  unfold wishpool_target_prop
-  intro p hp n hn
-  exact D5.S1.Recurrence.Parity.StirlingPowerFactorialPrimePeriod.bala_conjecture p hp n hn
+  change ∀ p : ℕ, p.Prime → ∀ n : ℕ, 1 ≤ n →
+    (a (n + (p - 1)) : ZMod p) = (a n : ZMod p)
+  exact bala_conjecture
